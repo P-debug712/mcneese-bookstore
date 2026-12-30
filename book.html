@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>McNeese Bookstore | Book</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/index.html">
+        <img
+                src="/images/McNeeseLogo.png"
+                alt="McNeese Logo"
+                class="logo"></span>
+                <span>McNeese Bookstore</span> 
+      </a>
+      <nav class="nav-links">
+        <a href="/index.html">Home</a>
+        <a href="/shop.html">Shop</a>
+        <a href="/shop.html?category=Programming">Categories</a>
+        <a id="navAccount" href="/login.html" style="display:none;">Account</a>
+        <a id="navLogin" href="/login.html">Login</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="navLogout" class="btn" style="display:none;">Logout</button>
+        <a class="btn cart-pill" href="/cart.html">Cart <span id="cartCount" class="cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="toolbar">
+        <div class="left">
+          <a class="btn" href="/shop.html">← Back to Shop</a>
+        </div>
+      </div>
+      <div id="bookDetail"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year"></span> McNeese Bookstore</div>
+  </footer>
+
+  <script type="module">
+    import { initNavbar } from "/js/ui.js";
+    import { loadBookDetail } from "/js/books.js";
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+    await initNavbar();
+    await loadBookDetail();
+  </script>
+</body>
+</html>

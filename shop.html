@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>McNeese Bookstore | Shop</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/index.html">
+        <img
+                src="/images/McNeeseLogo.png"
+                alt="McNeese Logo"
+                class="logo"></span>
+                <span>McNeese Bookstore</span> 
+      </a>
+      <nav class="nav-links">
+        <a href="/index.html">Home</a>
+        <a href="/shop.html">Shop</a>
+        <a href="/shop.html?category=Programming">Categories</a>
+        <a id="navAccount" href="/login.html" style="display:none;">Account</a>
+        <a id="navLogin" href="/login.html">Login</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="navLogout" class="btn" style="display:none;">Logout</button>
+        <a class="btn cart-pill" href="/cart.html">Cart <span id="cartCount" class="cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="toolbar">
+        <div class="left">
+          <h2 style="margin:0;">Shop</h2>
+          <span id="resultMeta" class="badge">...</span>
+        </div>
+        <div class="right" style="min-width:280px;">
+          <input id="shopSearch" class="input" placeholder="Search title, author, category, tags..." />
+          <button id="shopSearchBtn" class="btn primary">Search</button>
+        </div>
+      </div>
+
+      <div class="layout">
+        <aside class="panel">
+          <h3>Filters</h3>
+
+          <div class="field">
+            <label>Category</label>
+            <select id="filterCategory" class="input" style="border-radius:12px;">
+              <option>All</option>
+              <option>Programming</option>
+              <option>Science</option>
+              <option>Business</option>
+              <option>Notebooks</option>
+              <option>Pens & Pencils</option>
+              <option>Calculators</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Min Price</label>
+            <input id="filterMinPrice" class="input" type="number" min="0" step="0.01" placeholder="0" style="border-radius:12px;" />
+          </div>
+
+          <div class="field">
+            <label>Max Price</label>
+            <input id="filterMaxPrice" class="input" type="number" min="0" step="0.01" placeholder="100" style="border-radius:12px;" />
+          </div>
+
+          <div class="field">
+            <label>Rating (optional)</label>
+            <select id="filterRating" class="input" style="border-radius:12px;">
+              <option value="">Any</option>
+              <option value="4.0">4.0+</option>
+              <option value="4.5">4.5+</option>
+              <option value="4.7">4.7+</option>
+            </select>
+          </div>
+
+          <div class="field" style="display:flex;align-items:center;gap:10px;">
+            <input id="filterInStock" type="checkbox" />
+            <label style="margin:0;">In stock only</label>
+          </div>
+
+          <div class="field">
+            <label>Sort</label>
+            <select id="filterSort" class="input" style="border-radius:12px;">
+              <option value="newest">Newest</option>
+              <option value="price_asc">Price: Low → High</option>
+              <option value="price_desc">Price: High → Low</option>
+            </select>
+          </div>
+
+          <button id="filterClear" class="btn" style="width:100%;justify-content:center;">Clear Filters</button>
+
+          <div style="height:12px"></div>
+          <div class="notice">
+            Tip: You can open a book to see details and add specific quantities.
+          </div>
+        </aside>
+
+        <section>
+          <div id="shopGrid" class="grid"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year"></span> McNeese Bookstore </div>
+  </footer>
+
+  <script type="module">
+    import { initNavbar } from "/js/ui.js";
+    import { initFilters } from "/js/filters.js";
+    import { loadShopBooks } from "/js/books.js";
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+
+    await initNavbar();
+
+    const url = new URL(window.location.href);
+    const qs = url.searchParams;
+
+    // Initial state from URL query string
+    const state = {
+      search: qs.get("search") || "",
+      category: qs.get("category") || "All",
+      minPrice: qs.get("minPrice") || "",
+      maxPrice: qs.get("maxPrice") || "",
+      inStock: qs.get("inStock") === "true" ? "true" : "",
+      sort: qs.get("sort") || "newest",
+      rating: qs.get("rating") || ""
+    };
+
+    // Populate UI from state
+    const shopSearch = document.querySelector("#shopSearch");
+    shopSearch.value = state.search;
+
+    document.querySelector("#filterCategory").value = state.category;
+    document.querySelector("#filterMinPrice").value = state.minPrice;
+    document.querySelector("#filterMaxPrice").value = state.maxPrice;
+    document.querySelector("#filterInStock").checked = state.inStock === "true";
+    document.querySelector("#filterSort").value = state.sort;
+    document.querySelector("#filterRating").value = state.rating;
+
+    function syncUrlAndLoad(next) {
+      Object.assign(state, next);
+
+      // Update URL (nice UX)
+      const sp = new URLSearchParams();
+      for (const [k, v] of Object.entries(state)) {
+        if (v !== "" && v !== null && v !== undefined) sp.set(k, v);
+      }
+      history.replaceState({}, "", `/shop.html?${sp.toString()}`);
+
+      loadShopBooks(state);
+    }
+
+    initFilters({
+      onChange: (params) => syncUrlAndLoad(params)
+    });
+
+    document.querySelector("#shopSearchBtn").addEventListener("click", () => {
+      syncUrlAndLoad({ search: shopSearch.value.trim() });
+    });
+
+    shopSearch.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") syncUrlAndLoad({ search: shopSearch.value.trim() });
+    });
+
+    await loadShopBooks(state);
+  </script>
+</body>
+</html>

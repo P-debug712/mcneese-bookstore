@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>McNeese Bookstore | Cart</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/index.html">
+        <img
+                src="/images/McNeeseLogo.png"
+                alt="McNeese Logo"
+                class="logo"></span>
+                <span>McNeese Bookstore</span> 
+      </a>
+      <nav class="nav-links">
+        <a href="/index.html">Home</a>
+        <a href="/shop.html">Shop</a>
+        <a href="/shop.html?category=Programming">Categories</a>
+        <a id="navAccount" href="/login.html" style="display:none;">Account</a>
+        <a id="navLogin" href="/login.html">Login</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="navLogout" class="btn" style="display:none;">Logout</button>
+        <a class="btn cart-pill" href="/cart.html">Cart <span id="cartCount" class="cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="toolbar">
+        <div class="left">
+          <h2 style="margin:0;">Your Cart</h2>
+        </div>
+        <div class="right">
+          <a class="btn" href="/shop.html">Continue Shopping</a>
+        </div>
+      </div>
+
+      <div id="cartEmpty" class="notice" style="display:none;">
+        Your cart is empty.
+      </div>
+
+      <div style="overflow:auto;">
+        <table class="table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="cartBody"></tbody>
+        </table>
+      </div>
+
+      <div id="cartTotals" class="panel" style="margin-top:16px; display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div class="small">Subtotal: <b id="subtotal">$0.00</b></div>
+          <div class="price">Total: <span id="total">$0.00</span></div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+          <a class="btn primary" href="/checkout.html">Proceed to Checkout</a>
+          <a class="btn" href="/shop.html">Add more books</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year"></span> McNeese Bookstore</div>
+  </footer>
+
+  <script type="module">
+    import { initNavbar } from "/js/ui.js";
+    import { initCartPage } from "/js/cart.js";
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+    await initNavbar();
+    initCartPage();
+  </script>
+</body>
+</html>

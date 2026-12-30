@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>McNeese Bookstore | Login</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/index.html">
+        <img
+                src="/images/McNeeseLogo.png"
+                alt="McNeese Logo"
+                class="logo"></span>
+                <span>McNeese Bookstore</span> 
+      </a>
+      <nav class="nav-links">
+        <a href="/index.html">Home</a>
+        <a href="/shop.html">Shop</a>
+        <a href="/shop.html?category=Programming">Categories</a>
+        <a id="navAccount" href="/login.html" style="display:none;">Account</a>
+        <a id="navLogin" href="/login.html">Login</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="navLogout" class="btn" style="display:none;">Logout</button>
+        <a class="btn cart-pill" href="/cart.html">Cart <span id="cartCount" class="cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" style="max-width:520px;">
+      <div class="panel">
+        <h2 style="margin:0 0 10px;">Login</h2>
+        <p class="small">Welcome back. Sign in to checkout and view your orders.</p>
+
+        <form id="loginForm" style="display:grid;gap:12px;margin-top:12px;">
+          <div class="field">
+            <label>Email</label>
+            <input class="input" name="email" type="email" required placeholder="you@example.com" style="border-radius:12px;">
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input class="input" name="password" type="password" required placeholder="••••••••" style="border-radius:12px;">
+          </div>
+
+          <button class="btn primary" type="submit" style="justify-content:center;">Login</button>
+          <div id="msg" class="small" style="color:var(--danger);"></div>
+        </form>
+
+        <div style="height:10px"></div>
+        <div class="small">
+          No account? <a class="badge" href="/register.html">Create one</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year"></span> McNeese Bookstore</div>
+  </footer>
+
+  <script type="module">
+    import { initNavbar } from "/js/ui.js";
+    import { handleLoginForm } from "/js/auth.js";
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+    await initNavbar();
+    handleLoginForm(document.querySelector("#loginForm"), document.querySelector("#msg"));
+  </script>
+</body>
+</html>
